@@ -7,7 +7,7 @@
 
 // Home row mods macro
 #define HRML(k1,k2,k3,k4) &ht LSHFT k1  &ht LALT k2  &ht LCTRL k3  &ht LGUI k4
-#define HRMR(k1,k2,k3,k4) &ht RGUI k1  &ht RCTRL k2  &ht RALT k3  &ht RSHFT k4
+#define HRMR(k1,k2,k3,k4) &ht RGUI k1  &ht RCTRL k2  &ht LALT k3  &ht RSHFT k4
 
 / {
     behaviors {
@@ -61,7 +61,7 @@
         //│  B       │  F       │  L       │  K       │  Q       │   │  P       │  G       │  O       │  U       │  . >     │
             &kp B      &kp F      &kp L      &kp K      &kp Q          &kp P      &kp G      &kp O      &kp U      &kp DOT
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  N(LSHFT)│  S(LALT) │  H(LCTRL)│  T(WIN)  │  M       │   │  Y       │  C(WIN)  │  A(RCTRL)│  E(RALT) │  I(RSHFT)│
+        //│  N(LSHFT)│  S(LALT) │  H(LCTRL)│  T(WIN)  │  M       │   │  Y       │  C(WIN)  │  A(RCTRL)│  E(LALT) │  I(RSHFT)│//TODO: using LALT on right hand as well
             HRML(N,        S,         H,         T)     &kp M          &kp Y      HRMR(C,        A,         E,        I)
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│  X       │  V       │  J       │  D       │  Z       │   │  ' "     │  W       │  \       │ / ?      │ , <      │
@@ -79,14 +79,14 @@
         //│  Q       │  W       │  E       │  R       │  T       │   │  Y       │  U       │  I       │  O       │  P       │
             &kp Q      &kp W      &kp E      &kp R      &kp T          &kp Y      &kp U      &kp I      &kp O      &kp P
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  A(LSHFT)│  S(LALT) │  D(LCTRL)│  F(WIN)  │  G       │   │  H       │  J(WIN)  │  K(RCTRL)│  L(RALT) │  ;(RSHFT)│
-             HRML(A,        S,         D,         F)     &kp G          &kp H      HRMR(J,        K,         L,        SEMI)
+        //│  A(LSHFT)│  S(LALT) │  D(LCTRL)│  F(WIN)  │  G       │   │  H       │  J(WIN)  │  K(RCTRL)│  L(LALT) │  ;(RSHFT)│
+             HRML(A,        S,         D,         F)    &kp G          &kp H      HRMR(J,        K,         L,        SEMI)
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│  Z       │  X       │  C       │ V        │  B       │   │  N       │  M       │ , <      │ . >      │ / ?      │
             &kp Z      &kp X      &kp C      &kp V      &kp B          &kp N      &kp M      &kp COMMA  &kp DOT    &kp FSLH
         //╰──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────╯
         //                      │  ENTER   │ ' "      │  TAB     │   │  BSPC    │  SPC     │  DEL     │
-                                &lt 6 ENTER &lt 4 SQT &lt 7 TAB     &lt 3 BSPC &lt 2 SPACE &lt 5 DEL
+                                 &lt 6 ENTER &lt 4 SQT  &lt 7 TAB     &lt 3 BSPC &lt 2 SPACE &lt 5 DEL
         //                      ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
             >;
         };
@@ -94,11 +94,11 @@
         number_layer { // layer 2
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│  [       │  7       │  8       │  9       │  ]       │   │          │          │          │          │          │
-            &kp LBKT   &kp N7     &kp N8     &kp N9     &kp RBKT        &trans     &trans     &trans     &trans     &trans
+        //│  [       │  7       │  8       │  9       │  ]       │   │          │          │  _       │  ^       │          │
+            &kp LBKT   &kp N7     &kp N8     &kp N9     &kp RBKT        &trans     &trans    &kp UNDER  &kp CARET   &trans
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  ;       │  4       │  5       │  6       │  =       │   │          │          │          │          │          │
-            &kp SEMI   &kp N4     &kp N5     &kp N6     &kp EQUAL       &trans     &trans     &change_language    &trans     &trans
+        //│  ;       │  4       │  5       │  6       │  =       │   │          │          │  ⬇       │  ⬆       │  ➡       │
+            &kp SEMI   &kp N4     &kp N5     &kp N6     &kp EQUAL     &trans &change_language &kp DOWN  &kp UP     &kp RIGHT
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│  `       │  1       │  2       │ 3        │  \       │   │          │          │          │          │          │
            &kp GRAVE   &kp N1     &kp N2     &kp N3     &kp BSLH        &trans     &trans     &trans     &trans     &trans
@@ -115,8 +115,8 @@
         //│  {       │  &       │  *       │  (       │  }       │   │          │          │          │          │          │
             &kp LBRC   &kp AMPS   &kp ASTRK  &kp LPAR   &kp RBRC        &trans     &trans     &trans     &trans     &trans
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  :       │  $       │  %       │  ^       │  +       │   │          │          │          │          │          │
-            &kp COLON  &kp DLLR   &kp PRCNT  &kp CARET  &kp PLUS        &trans     &trans     &tog 8     &trans     &trans
+        //│  :       │  $       │  %       │  ^       │  +       │   │         │Gaming layer│          │          │          │
+            &kp COLON  &kp DLLR   &kp PRCNT  &kp CARET  &kp PLUS        &trans     &tog 8     &trans     &trans     &trans
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│  ~       │  !       │  @       │  #       │  |       │   │          │          │          │          │          │
             &kp TILDE  &kp EXCL   &kp AT     &kp HASH   &kp PIPE        &trans     &trans     &trans     &trans     &trans
@@ -130,17 +130,17 @@
         navigation_layer { // layer 4
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│          │          │          │          │          │   │          │          │          │          │          │
+        //│          │          │          │          │          │   │  Redo    │  Paste   │  Copy    │ Cut      │  Undo    │
             &trans     &trans     &trans     &trans     &trans         &kp LC(Y)  &kp LC(V)  &kp LC(C)  &kp LC(X)  &kp LC(Z)
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │          │          │   │ Caps Lock│  ⬅      │   ⬇       │  ⬆       │ ➡       │
-            &trans     &trans     &trans     &trans     &trans         &kp CAPS   &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT
+        //│          │          │          │          │          │   │Select all│  ⬅      │   ⬇       │  ⬆       │ ➡       │
+            &trans     &trans     &trans     &trans     &trans         &kp LC(A)  &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │          │          │   │  Insert  │  Home    │ Page Down│  Page Up │  End     │
-            &trans     &trans     &trans     &trans     &trans         &kp INS    &kp HOME   &kp PG_DN  &kp PG_UP  &kp END
+        //│          │          │          │          │          │   │  Save    │  Home    │ Page Down│  Page Up │  End     │
+            &trans     &trans     &trans     &trans     &trans         &kp LC(S)  &kp HOME   &kp PG_DN  &kp PG_UP  &kp END
         //╰──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────╯
-        //                      │          │ACTIVATOR │          │   │  ENTER   │  BSPC    │  DEL     │
-                                  &trans     &trans     &trans         &kp ENTER  &kp BSPC   &kp DEL
+        //                      │          │ACTIVATOR │          │   │  BSPC    │  BSPC    │  DEL     │
+                                  &trans     &trans     &trans         &kp BSPC   &kp BSPC   &kp DEL
         //                      ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
            >;
         };
@@ -157,8 +157,8 @@
         //│  F10     │  F1      │  F2      │  F3      PAUSE_BREAK│   │          │          │          │          │          │
             &kp F10    &kp F1     &kp F2     &kp F3   &kp PAUSE_BREAK   &trans     &trans     &trans     &trans     &trans
         //╰──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────╯
-        //                      │ OPTIONS  │  SPACE   │  TAB     │   │          │          │ACTIVATOR │
-                                  &kp K_APP  &kp SPACE  &kp TAB         &trans     &trans     &trans
+        //                      │ OPTIONS  │ Caps Lock│  Insert  │   │          │          │ACTIVATOR │
+                                  &kp K_APP  &kp CAPS   &kp INS         &trans     &trans     &trans
         //                      ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
             >;
         };
@@ -166,18 +166,18 @@
         media_layer { // layer 6
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│          │          │          │          │          │   │  R       │  M       │  H       │  S       │  V       │
-            &trans     &trans     &trans     &trans     &trans         &kp R      &kp M      &kp H      &kp S      &kp V
+        //│          │          │          │          │          │   │  R       │  M       │  🌙      │  ☀️     │  V       │
+            &trans     &trans     &trans     &trans     &trans         &kp R      &kp M    &kp C_BRI_DN &kp C_BRI_UP &kp V
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │          │          │   │  E       │  ⏮       │  🔉      │  🔊      │  ⏭       │
-            &trans     &trans     &trans     &trans     &trans         &kp E    &kp C_PREV &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT
+        //│          │          │          │          │          │   │  E       │  Rewind  │  🔉      │  🔊      │Fast Forward│
+            &trans     &trans     &trans     &trans     &trans         &kp E    &kp C_RW &kp C_VOL_DN &kp C_VOL_UP &kp C_FF
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │          │          │   │  O       │  0       │  1       │  2       │  3       │
-            &trans     &trans     &trans     &trans     &trans         &kp O      &kp N0     &kp N1     &kp N2     &kp N3
+        //│          │          │          │          │          │   │  O       │  ⏮       │  1       │  2       │  ⏭      │
+            &trans     &trans     &trans     &trans     &trans         &kp O      &kp C_PREV  &kp N1     &kp N2    &kp C_NEXT
         //╰──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────╯
         //                      │ACTIVATOR │          │          │   │  STOP    │PLAY/PAUSE│  🔇      │
                                   &trans     &trans     &trans         &kp C_STOP &kp C_PP   &kp C_MUTE
-        //                      ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯ //TODO: REWIND MIGHT BE A GOOD ADDITION!
+        //                      ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
             >;
         };
 
@@ -185,7 +185,7 @@
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
         //│ RESET    │          │          │zmk studio│PROFILE 0 │   │          │          │          │          │  RESET   │
-           &sys_reset  &trans     &trans &studio_unlock &bt BT_SEL 0    &trans     &trans     &trans     &trans    &sys_reset
+           &sys_reset  &trans     &trans &studio_unlock &bt BT_SEL 0   &trans     &trans     &trans     &trans    &sys_reset
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│BOOTLOADER│          │          │          │PROFILE 1 │   │          │          │          │          │BOOTLOADER│
           &bootloader  &trans     &trans     &trans    &bt BT_SEL 1    &trans     &trans     &trans     &trans    &bootloader
@@ -193,7 +193,7 @@
         //│          │          │          │ CLEAR BT │PROFILE 2 │   │          │          │          │          │          │
             &trans     &trans     &trans    &bt BT_CLR &bt BT_SEL 2    &trans     &trans     &trans     &trans     &trans
         //╰──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────╯
-        //                      │          │          │ACTIVATOR │   │          │          │          │
+        //                      │          │          │ACTIVATOR │   │  ESC     │          │          │
                                   &trans     &trans     &trans         &kp ESC    &trans     &trans
         //                      ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
             >;
@@ -211,8 +211,8 @@
         //│  LCTRL   │  Z       │  X       │  C       │  V       │   │          │          │          │          │          │
             &kp LCTRL  &kp Z      &kp X      &kp C      &kp V          &trans     &trans     &trans     &trans     &trans
         //╰──────────┴──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┴──────────╯
-        //                      │  SPC     │  SPC     │  TAB     │   │          │          │          │
-                                  &kp SPACE  &kp SPACE  &kp TAB        &trans     &trans     &trans
+        //                      │  TAB     │  SPC     │  SPC     │   │          │          │          │
+                                  &kp TAB    &kp SPACE  &kp SPC        &trans     &trans     &trans
         //                      ╰──────────┴──────────┴──────────╯   ╰──────────┴──────────┴──────────╯
             >;
         };
