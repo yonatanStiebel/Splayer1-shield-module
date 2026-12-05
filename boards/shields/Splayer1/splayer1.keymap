@@ -22,11 +22,19 @@
         };
     };
     macros {
-            change_language: change_language {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&tog 1>,
-                       <&kp LS(LALT)>;
+
+            ZMK_MACRO(my_zero_param_macro, //ZMK_MACRO is just a convinience for defining the macro
+                bindings = <&tog 1>,
+                         , <&macro_press &kp LSHFT>
+                         , <&macro_pause_for_release>
+                         , <&macro_tap &kp LALT>
+                         , <&macro_release &kp LSHFT>;
+            )
+//            change_language: change_language {
+//            compatible = "zmk,behavior-macro";
+//            #binding-cells = <0>;
+//            bindings = <&tog 1>,
+//                       <&kp LS(LALT)>;
         };
     };
 
