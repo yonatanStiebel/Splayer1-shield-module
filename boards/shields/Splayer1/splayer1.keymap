@@ -35,7 +35,7 @@
 //            #binding-cells = <0>;
 //            bindings = <&tog 1>,
 //                       <&kp LS(LALT)>;
-        };
+//            };
     };
 
 //TODO: UNDERSTAND MEANING:
